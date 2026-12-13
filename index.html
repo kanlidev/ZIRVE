@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1017">
+<title>Zirve</title>
+<meta name="description" content="Zirve: 3D, çok oyunculu, 3000 metrelik absürt tırmanma oyunu. Telefonuna yükle, arkadaşlarınla tırman.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zirve">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0a1017;--ink:#eef3f7;--muted:#9eb0bf;--panel:#101923;--line:rgba(255,255,255,.12);--accent:#ffb347;--accent-ink:#1a1204;--display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:880px;margin:0 auto}
+header.hero{padding:max(36px,env(safe-area-inset-top,0px)) 0 28px;background:radial-gradient(ellipse at 70% 0,rgba(255,179,71,.14),transparent 60%)}
+.logo{font:700 clamp(64px,16vw,120px)/.9 var(--display);letter-spacing:.06em;margin:0}
+.logo b{color:var(--accent);font-weight:700}
+.tag{font:600 clamp(18px,4.4vw,26px)/1.25 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:10px 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{appearance:none;border:0;border-radius:12px;padding:0 22px;height:52px;display:inline-flex;align-items:center;justify-content:center;font:700 16px var(--body);letter-spacing:.08em;text-decoration:none;cursor:pointer;color:var(--accent-ink);background:var(--accent)}
+.btn.alt{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line)}
+.btn:active{filter:brightness(1.4);transform:scale(.97)}
+section{padding:26px 0;border-top:1px solid var(--line)}
+h2{font:700 28px var(--display);letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:700 14px var(--body);letter-spacing:.08em;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.steps{display:none;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps.on{display:block}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 54px;margin-bottom:8px;border-radius:12px;background:var(--panel);border:1px solid var(--line);min-height:50px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,179,71,.16);color:var(--accent);font:700 16px/30px var(--display);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card{padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.card b{display:block;font:700 18px var(--display);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.card span{color:var(--muted);font-size:14px}
+.note{color:var(--muted);font-size:14px}
+kbd{font:600 13px var(--body);padding:1px 7px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+footer{padding:26px 0 max(26px,env(safe-area-inset-bottom,0px));color:var(--muted);font-size:13px}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1b2633;border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1 class="logo">ZİR<b>VE</b></h1>
+  <p class="tag">3000 metre · absürt parkur · arkadaşlarınla</p>
+  <div class="cta">
+    <a class="btn" href="game.html" id="play">OYUNU AÇ</a>
+    <button class="btn alt" id="inst" type="button">TELEFONA YÜKLE</button>
+    <button class="btn alt" id="share" type="button">ARKADAŞINA GÖNDER</button>
+  </div>
+</header>
+
+<section>
+  <h2>Telefonuna indir</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tAnd" aria-selected="true" type="button">ANDROID</button>
+    <button role="tab" id="tIos" aria-selected="false" type="button">iPHONE / iPAD</button>
+  </div>
+  <ol class="steps on" id="sAnd">
+    <li>Bu sayfayı <b>Chrome</b> ile aç.</li>
+    <li>Yukarıdaki <b>TELEFONA YÜKLE</b> tuşuna bas. Çıkmazsa Chrome menüsünden (⋮) <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b> seç.</li>
+    <li>Ana ekrandaki <b>Zirve</b> simgesinden aç: adres çubuğu olmadan, tam ekran ve yatay açılır.</li>
+  </ol>
+  <ol class="steps" id="sIos">
+    <li>Bu sayfayı <b>Safari</b> ile aç (başka tarayıcıda "Ana ekrana ekle" çıkmayabilir).</li>
+    <li>Alttaki <b>Paylaş</b> tuşuna (⬆ simgesi) bas, aşağı kaydır ve <b>Ana Ekrana Ekle</b>'yi seç.</li>
+    <li>Ana ekrandaki <b>Zirve</b> simgesinden aç. iPhone Safari sekmesi tam ekranı desteklemez, ana ekrandan açınca adres çubuğu kaybolur.</li>
+    <li>Oyunun başında ve ayarlarda <b>Cihaz → iOS</b> seçili olsun. Telefonu yatay çevir.</li>
+  </ol>
+  <p class="note">Mağaza hesabı ya da APK gerekmez. Yüklenen uygulama güncellemeleri kendiliğinden alır.</p>
+</section>
+
+<section>
+  <h2>Birlikte tırman</h2>
+  <div class="grid">
+    <div class="card"><b>Çevrim içi</b><span>Oyunda ÇEVRİM İÇİ'ye bas. Açık ya da şifreli oda kur, ya da LOBİLER'den bir odaya katıl.</span></div>
+    <div class="card"><b>Tekme</b><span>Yakındaki oyuncuyu hafifçe iter. Dokunmatikte TEKME tuşu, klavyede <kbd>F</kbd>, kumandada RB.</span></div>
+    <div class="card"><b>Emoji</b><span>Sağdaki yuvarlak emoji tuşuyla el salla, dans et, alkışla. Klavyede <kbd>G</kbd> ya da <kbd>1</kbd>–<kbd>9</kbd>.</span></div>
+    <div class="card"><b>Sesli konuşma</b><span>Mikrofon tuşuna basınca tarayıcı izin ister. Yakındaki oyuncuları duyarsın.</span></div>
+  </div>
+  <p class="note" style="margin-top:12px">Bluetooth kumandayı bağla ve herhangi bir tuşa bas. Sol çubuk yürür, sağ çubuk kamera, A zıplar, B bırakır, Y kamera değiştirir.</p>
+</section>
+
+<footer>Zirve · ücretsiz · hesap gerekmez</footer>
+</div>
+<div id="toast"></div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  function tab(w){var a=w==='and';$('tAnd').setAttribute('aria-selected',a);$('tIos').setAttribute('aria-selected',!a);$('sAnd').classList.toggle('on',a);$('sIos').classList.toggle('on',!a)}
+  $('tAnd').onclick=function(){tab('and')};$('tIos').onclick=function(){tab('ios')};
+  if(ios)tab('ios');
+  function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},3200)}
+  var dp=null;
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+  var standalone=false;try{standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone}catch(e){}
+  $('inst').onclick=function(){
+    if(standalone){toast('Zirve zaten uygulama olarak açık.');return}
+    if(dp){dp.prompt();return}
+    if(ios){tab('ios');toast('Safari: Paylaş ▸ Ana Ekrana Ekle');return}
+    toast('Chrome menüsü (⋮) ▸ Uygulamayı yükle');
+  };
+  $('share').onclick=function(){
+    var url=location.href.split('#')[0];
+    if(navigator.share){navigator.share({title:'Zirve',text:'Zirve oyununu birlikte oynayalım!',url:url}).catch(function(){});return}
+    try{navigator.clipboard.writeText(url).then(function(){toast('Bağlantı kopyalandı')},function(){toast(url)})}catch(e){toast(url)}
+  };
+  if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+})();
+</script>
+</body>
+</html>
